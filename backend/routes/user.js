@@ -44,8 +44,13 @@ router.post('/signup', async (req, res) => {
             firstName: req.body.firstName,
             lastName: req.body.lastName
         });
+        const userId=user._id;
 
-        const token = jwt.sign({ userId: user._id }, JWT_SECRET);
+        await Account.create({
+            userId,
+            balance:1+Math.random()*10000
+        })
+        const token = jwt.sign({ userId }, JWT_SECRET);
 
         res.status(201).json({
             message: "User created successfully",
