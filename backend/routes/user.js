@@ -4,18 +4,20 @@ const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 const { User, Account } = require('../db');
 const JWT_SECRET = require('../config');
+const dotenv=require('dotenv');
+dotenv.config();
 
 const router = express.Router();
 
 const signUpBody = zod.object({
-    username: zod.string().email(),
+    username: zod.string(),
     password: zod.string().min(8),
     firstName: zod.string().min(1).max(50),
     lastName: zod.string().min(1).max(50)
 });
 
 const signInBody = zod.object({
-    username: zod.string().email(),
+    username: zod.string(),
     password: zod.string()
 });
 
@@ -50,14 +52,15 @@ router.post('/signup', async (req, res) => {
             userId,
             balance:1+Math.random()*10000
         })
-        const token = jwt.sign({ userId }, JWT_SECRET);
+
+        const token = jwt.sign({ userId }, process.env.JWT_SECRET);
 
         res.status(201).json({
             message: "User created successfully",
             token: token
         });
     } catch (error) {
-        console.error('Signup error:', error);
+        console.log('Signup error:', error.message);
         res.status(500).json({ message: "Internal server error" });
     }
 });
@@ -89,7 +92,7 @@ router.post('/signin', async (req, res) => {
             });
         }
 
-        const token = jwt.sign({ userId: user._id }, JWT_SECRET);
+        const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET);
 
         res.json({
             token: token
