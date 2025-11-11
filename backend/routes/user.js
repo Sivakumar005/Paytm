@@ -3,7 +3,6 @@ const zod = require('zod');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 const { User, Account } = require('../db');
-const JWT_SECRET = require('../config');
 const dotenv=require('dotenv');
 dotenv.config();
 
